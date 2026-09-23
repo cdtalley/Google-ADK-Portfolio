@@ -1,0 +1,82 @@
+{
+  "session_id": "revops_triage_ld10043",
+  "description": "Canonical RevOps triage path for high-intent enterprise demo lead LD-10043.",
+  "domain": "revops",
+  "user_intent": "Triage lead LD-10043: policy, priority score/tier, next-best-action context.",
+  "required_partition": "REVOPS_TOOLS_ALL",
+  "expected_tool_order": [
+    "get_revops_problem_brief",
+    "get_lead_record",
+    "evaluate_contact_eligibility",
+    "get_segment_policy",
+    "get_sla_config",
+    "compute_priority_score",
+    "get_capacity_snapshot"
+  ],
+  "trajectory": [
+    {
+      "tool": "get_revops_problem_brief",
+      "args": {},
+      "expect": {
+        "status": "success",
+        "business_problem.title": {
+          "contains": "lead triage"
+        }
+      }
+    },
+    {
+      "tool": "get_lead_record",
+      "args": { "lead_id": "LD-10043" },
+      "expect": {
+        "status": "success",
+        "lead_id": "LD-10043",
+        "record.segment": "enterprise",
+        "record.demo_requested": true,
+        "record.company": "Cedarline Health Co-op"
+      }
+    },
+    {
+      "tool": "evaluate_contact_eligibility",
+      "args": { "lead_id": "LD-10043" },
+      "expect": {
+        "status": "success",
+        "eligible_for_outreach": true,
+        "legal_review_suggested": false
+      }
+    },
+    {
+      "tool": "get_segment_policy",
+      "args": { "segment": "enterprise" },
+      "expect": {
+        "status": "success",
+        "policy.allowed_channels": { "contains": "email" }
+      }
+    },
+    {
+      "tool": "get_sla_config",
+      "args": {},
+      "expect": {
+        "status": "success",
+        "sla.demo_request_hours": 4
+      }
+    },
+    {
+      "tool": "compute_priority_score",
+      "args": { "lead_id": "LD-10043" },
+      "expect": {
+        "status": "success",
+        "tier": "P1",
+        "priority_score_0_100": { "gte": 72 },
+        "sla_hint": "demo_request"
+      }
+    },
+    {
+      "tool": "get_capacity_snapshot",
+      "args": {},
+      "expect": {
+        "status": "success",
+        "capacity.backlog_untouched_leads": { "gte": 1 }
+      }
+    }
+  ]
+}

@@ -12,6 +12,14 @@ This document summarizes **structure**, not a live chat. Run **`adk web`** or **
 
 Same **Google ADK** pattern: coordinator `Agent` with **`sub_agents`** and LLM-driven **`transfer_to_agent`**, **separate tool namespaces** per domain.
 
+## Golden-session evaluation
+
+[`drake_talley_adk/eval/`](drake_talley_adk/eval/) replays **expected tool trajectories** from [`tests/evals/golden/*.json`](tests/evals/golden/):
+
+- **Ordered tool calls** + **args** + dotted-path **`expect`** assertions (`eq` / `gte` / `contains` / …).
+- Optional **`required_partition`** enforces specialist tool least-privilege (`REVOPS_TOOLS_*` / `AML_TOOLS_*`).
+- Runs in **CI without an LLM**. Live ADK evaluation: `tests/evals/live/*.test.json` + `pytest -m live`.
+
 ## Tool design rules
 
 - **Structured returns:** Tools return `dict` payloads with a **`status`** field so models and tests branch predictably.
@@ -36,7 +44,7 @@ This codebase stops at **runnable local + container + CI**. A production deploym
 |---------|-----------|-------------------|
 | **Secrets** | `.env` / env vars only | Secret Manager, workload identity, no keys in images |
 | **Observability** | ADK default logging | OpenTelemetry export, trace IDs per session, tool latency metrics |
-| **Evaluation** | `pytest` on deterministic tools | Task suites + LLM-as-judge rubrics + regression on golden sessions |
+| **Evaluation** | Golden trajectories in [`tests/evals/golden/`](tests/evals/golden/) via [`drake_talley_adk/eval/`](drake_talley_adk/eval/) (CI, no LLM); optional live ADK `AgentEvaluator` under `pytest -m live` | LLM-as-judge rubrics + continuous eval on production traces |
 | **Scaling** | Single `api_server` process | Cloud Run / GKE / Vertex AI Agent Engine per [ADK deploy docs](https://google.github.io/adk-docs/deploy/) |
 | **Auth** | Open local server | OAuth / API keys on edge, per-tenant session isolation |
 

@@ -1,0 +1,74 @@
+{
+  "session_id": "aml_triage_alt20001",
+  "description": "Meridian high-severity wire + list hit → SAR-prep escalation path.",
+  "domain": "aml",
+  "user_intent": "Triage ALT-20001: triggers, severity, disposition.",
+  "required_partition": "AML_TOOLS_ALL",
+  "expected_tool_order": [
+    "get_aml_problem_brief",
+    "get_alert_record",
+    "evaluate_regulatory_triggers",
+    "get_escalation_policy",
+    "compute_alert_severity",
+    "recommend_disposition"
+  ],
+  "trajectory": [
+    {
+      "tool": "get_aml_problem_brief",
+      "args": {},
+      "expect": {
+        "status": "success",
+        "business_problem.fictional_org": {
+          "contains": "Meridian"
+        }
+      }
+    },
+    {
+      "tool": "get_alert_record",
+      "args": { "alert_id": "ALT-20001" },
+      "expect": {
+        "status": "success",
+        "alert_id": "ALT-20001",
+        "record.pep_or_sanctions_hit": true,
+        "record.channel": "wire",
+        "record.amount_usd": { "gte": 100000 }
+      }
+    },
+    {
+      "tool": "evaluate_regulatory_triggers",
+      "args": { "alert_id": "ALT-20001" },
+      "expect": {
+        "status": "success",
+        "triggers.list_hit": true,
+        "triggers.high_value_wire": true,
+        "triggers.sar_prep_escalation_recommended": true
+      }
+    },
+    {
+      "tool": "get_escalation_policy",
+      "args": { "customer_segment": "retail" },
+      "expect": {
+        "status": "success",
+        "policy.default_l2_threshold_usd": { "gte": 1 }
+      }
+    },
+    {
+      "tool": "compute_alert_severity",
+      "args": { "alert_id": "ALT-20001" },
+      "expect": {
+        "status": "success",
+        "tier": "P1",
+        "severity_score_0_100": { "gte": 72 }
+      }
+    },
+    {
+      "tool": "recommend_disposition",
+      "args": { "alert_id": "ALT-20001" },
+      "expect": {
+        "status": "success",
+        "recommended_disposition": "escalate_sar_prep_workflow",
+        "tier": "P1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "session_id": "revops_ineligible_ld10046",
+  "description": "Policy gate: missing consent must lower priority and block outreach channels.",
+  "domain": "revops",
+  "user_intent": "Check eligibility and priority for LD-10046 (no consent).",
+  "required_partition": "REVOPS_TOOLS_ALL",
+  "expected_tool_order": [
+    "get_lead_record",
+    "evaluate_contact_eligibility",
+    "compute_priority_score"
+  ],
+  "trajectory": [
+    {
+      "tool": "get_lead_record",
+      "args": { "lead_id": "LD-10046" },
+      "expect": {
+        "status": "success",
+        "record.contact_consent_email": false,
+        "record.contact_consent_phone": false
+      }
+    },
+    {
+      "tool": "evaluate_contact_eligibility",
+      "args": { "lead_id": "LD-10046" },
+      "expect": {
+        "status": "success",
+        "eligible_for_outreach": false,
+        "blockers": { "contains": "No contact consent on file for approved channels." }
+      }
+    },
+    {
+      "tool": "compute_priority_score",
+      "args": { "lead_id": "LD-10046" },
+      "expect": {
+        "status": "success",
+        "tier": "P3",
+        "priority_score_0_100": { "lte": 20 }
+      }
+    }
+  ]
+}

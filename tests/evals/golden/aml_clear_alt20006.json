@@ -1,0 +1,49 @@
+{
+  "session_id": "aml_clear_alt20006",
+  "description": "Low-severity ACH → clear_with_monitoring disposition.",
+  "domain": "aml",
+  "user_intent": "Disposition ALT-20006.",
+  "required_partition": "AML_TOOLS_DISPOSITION",
+  "expected_tool_order": [
+    "get_alert_record",
+    "compute_alert_severity",
+    "evaluate_regulatory_triggers",
+    "recommend_disposition"
+  ],
+  "trajectory": [
+    {
+      "tool": "get_alert_record",
+      "args": { "alert_id": "ALT-20006" },
+      "expect": {
+        "status": "success",
+        "record.model_score_0_100": { "lte": 40 }
+      }
+    },
+    {
+      "tool": "compute_alert_severity",
+      "args": { "alert_id": "ALT-20006" },
+      "expect": {
+        "status": "success",
+        "tier": "P3",
+        "severity_score_0_100": { "lt": 48 }
+      }
+    },
+    {
+      "tool": "evaluate_regulatory_triggers",
+      "args": { "alert_id": "ALT-20006" },
+      "expect": {
+        "status": "success",
+        "triggers.sar_prep_escalation_recommended": false,
+        "triggers.list_hit": false
+      }
+    },
+    {
+      "tool": "recommend_disposition",
+      "args": { "alert_id": "ALT-20006" },
+      "expect": {
+        "status": "success",
+        "recommended_disposition": "clear_with_monitoring"
+      }
+    }
+  ]
+}

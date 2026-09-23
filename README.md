@@ -108,6 +108,19 @@ Use **preset prompts** for one-click demos. The UI calls ADK **`POST /run`** (fu
 | [`recruiter_demo/`](recruiter_demo/) | React UI: `POST /run` + trace replay via Vite proxy |
 | [`drake_talley_adk/portfolio_data.py`](drake_talley_adk/portfolio_data.py) | **Verified** track record vs **synthetic** vignettes (data only) |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Agent hierarchies, tool rules, production next steps |
+| [`drake_talley_adk/eval/`](drake_talley_adk/eval/) | Golden-session trajectory harness (CI-safe tool order + result asserts) |
+| [`tests/evals/golden/`](tests/evals/golden/) | Canonical RevOps / AML / portfolio trajectories |
+
+### Golden-session evals (trajectory regression)
+
+Deterministic tool trajectories — **no LLM required** for CI:
+
+```bash
+pytest tests/evals -q
+python -m drake_talley_adk.eval
+```
+
+Optional live ADK `AgentEvaluator` (needs Gemini or Ollama): `pytest -m live tests/evals/test_live_adk_eval.py`.
 
 **Try asking:** “What business problem does the RevOps agent solve?” “Triage lead **LD-10043**—policy, score, and next action.” “Summarize Drake’s verified Vertex wins.” “How is this ADK repo structured?”
 

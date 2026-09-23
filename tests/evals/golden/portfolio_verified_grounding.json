@@ -1,0 +1,53 @@
+{
+  "session_id": "portfolio_verified_grounding",
+  "description": "Résumé facts come from tools; synthetic case studies are labeled separately.",
+  "domain": "portfolio",
+  "user_intent": "Ground answers in verified track record and ADK expertise.",
+  "expected_tool_order": [
+    "get_portfolio_context",
+    "get_verified_track_record",
+    "get_adk_expertise",
+    "list_case_study_slugs",
+    "get_case_study_by_slug"
+  ],
+  "trajectory": [
+    {
+      "tool": "get_portfolio_context",
+      "args": {},
+      "expect": {
+        "status": "success"
+      }
+    },
+    {
+      "tool": "get_verified_track_record",
+      "args": {},
+      "expect": {
+        "status": "success"
+      }
+    },
+    {
+      "tool": "get_adk_expertise",
+      "args": {},
+      "expect": {
+        "status": "success"
+      }
+    },
+    {
+      "tool": "list_case_study_slugs",
+      "args": {},
+      "expect": {
+        "status": "success",
+        "case_studies": { "truthy": true }
+      }
+    },
+    {
+      "tool": "get_case_study_by_slug",
+      "args": { "slug": "fintech-compliance-analyst" },
+      "expect": {
+        "status": "success",
+        "case_study.synthetic": true,
+        "case_study.slug": "fintech-compliance-analyst"
+      }
+    }
+  ]
+}

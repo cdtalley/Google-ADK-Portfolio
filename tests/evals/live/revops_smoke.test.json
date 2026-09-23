@@ -1,0 +1,49 @@
+{
+  "eval_set_id": "revops_smoke_live",
+  "name": "RevOps smoke (live LLM)",
+  "description": "Minimal ADK AgentEvaluator fixture for optional live regression.",
+  "eval_cases": [
+    {
+      "eval_id": "ld10043_priority_tier",
+      "conversation": [
+        {
+          "invocation_id": "revops-live-001",
+          "user_content": {
+            "parts": [
+              {
+                "text": "For lead LD-10043 only: call get_lead_record then compute_priority_score. Reply with the tier value from the tool (P1/P2/P3). State the data is synthetic."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Tier is P1 for synthetic lead LD-10043."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_lead_record",
+                "args": { "lead_id": "LD-10043" }
+              },
+              {
+                "name": "compute_priority_score",
+                "args": { "lead_id": "LD-10043" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "drake_talley_adk",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    }
+  ]
+}
