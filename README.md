@@ -1,8 +1,8 @@
-# Drake Talley — AI / ML on GCP · GenAI · Google ADK
+# Drake Talley: Google ADK Agent Apps
 
-**Senior data scientist** who ships **production ML** where stakes are high: **20TB+** federal fraud pipelines, **national** education analytics on **Vertex AI**, **IoT** reliability at scale—and **enterprise GenAI** (including **Morgan Stanley** search on **BigQuery**).  
+Senior data scientist and AI/ML engineer. I build production ML and LLM systems for Fortune 500 banks and telecom carriers through Infosys (Morgan Stanley, U.S. Bank, Wells Fargo, Verizon, Lumen), and client applications through PrismBase AI.
 
-**Founder, PrismBase AI LLC** (2026–present). **Builder**, not deck-builder: full-stack applied AI, multi-agent orchestration, and this **live [Google ADK](https://google.github.io/adk-docs/)** portfolio you can run in a browser.
+This repository is the public side of my Google ADK work: multi-agent apps with tools, tool-grounded answers and golden-session evals that you can run in a browser. Client code is under NDA and is not here.
 
 | [LinkedIn](https://www.linkedin.com/in/drake-talley) | [GitHub](https://github.com/cdtalley) | [draketalley.ai](https://draketalley.ai/) | **drake.talley.ai@gmail.com** |
 
@@ -10,9 +10,9 @@
 
 ## Highlights
 
-- **Wall Street + federal + cloud-native:** Delivered **RAG** (LangChain + GPT-3) on **Google BigQuery** for **Morgan Stanley** (via Infosys); **+30%** fraud-detection lift on **20TB+** workloads with federal-grade constraints; **DAQC / governance** at **Wells Fargo**; **fraud** models at **US Bank**; **Chaos Engineering** leadership reporting at **Verizon** (managed an **8-person** offshore team).
-- **Owns the full ML product loop:** At **SentriLock**, **2.5TB+** production data—**Vertex AI**, **BigQuery**, **Cloud Functions**; **80%** reduction in a critical **field-device failure** class; **35%** downtime reduction; **50%** cloud cost reduction; **30%** faster model rollout (**Vertex AI Pipelines** + **Cloud Composer**).
-- **Education / CRM scale:** **Robert Half → national higher-ed client**—end-to-end **Vertex AI Workbench** pipelines for **lead scoring** + **student retention**; reusable feature-engineering frameworks; classical ML with explainability under **sparse data** realities.
+- **Fortune 500 client work (via Infosys):** RAG document search for **Morgan Stanley** (LangChain, GPT, BigQuery); fraud models on **U.S. Bank**'s live payment scoring path; quality-control review of **Wells Fargo** Digital Analytics; an 8-person offshore data science team at **Verizon**.
+- **Federal and cloud:** **+30%** fraud-detection accuracy on **20 TB+** of federal data (CyberData Technologies); production ML on **Google Cloud** with Vertex AI Pipelines, BigQuery and Cloud Functions.
+- **Google ADK in client work (PrismBase AI):** a multimodal agent for an oil and gas operator that takes text, speech and photos and loads cleaned records into WellView. Engineering complete, deploying on Google Cloud. Client code is under NDA and is not in this repository.
 - **Agentic AI (today):** Public [**fraud-agent-orchestrator**](https://github.com/cdtalley/fraud-agent-orchestrator)—**Intake → Risk → Policy** multi-agent flow, **FastAPI**, **OPA**, tamper-evident audit trail, **PII minimization**, optional **Ollama** for air-gapped. **This repo** proves the same architectural discipline on **Google ADK** (Gemini, `sub_agents`, tool-grounded answers).
 
 **Education:** **University of Georgia**, B.S., GPA **3.8** · **Thinkful** Data Science intensive  
@@ -89,7 +89,7 @@ Use **preset prompts** for one-click demos. The UI calls ADK **`POST /run`** (fu
 
 **Copy-paste prompts** (each proves a different capability):
 
-1. **Verified résumé grounding** — “Use **get_verified_track_record** and give three bullets on Drake’s SentriLock outcomes (field failure, downtime, cloud cost). Do not invent metrics.”
+1. **Verified résumé grounding** — “Use **get_verified_track_record** and give three bullets from Drake Talley’s verified track record. Do not invent metrics.”
 2. **Synthetic case study (ADK patterns)** — “Call **list_case_study_slugs**, then **get_case_study_by_slug** for `fintech-compliance-analyst`. Summarize the approach and label it **synthetic / illustrative**.”
 3. **RevOps multi-agent + CRM tools** — “For **revops_lead_orchestrator**: triage lead **LD-10043**—policy/eligibility, priority score and tier, and next-best action. Say explicitly that leads in `revenue_ops_data.py` are **demo records**.”
 4. **Meridian BSA/AML (synthetic bank)** — “For **aml_alert_orchestrator**: triage alert **ALT-20001**—regulatory triggers, severity tier, and recommended disposition. State that **Meridian Trust & Savings** and all alerts are **synthetic**.”
@@ -122,7 +122,7 @@ python -m drake_talley_adk.eval
 
 Optional live ADK `AgentEvaluator` (needs Gemini or Ollama): `pytest -m live tests/evals/test_live_adk_eval.py`.
 
-**Try asking:** “What business problem does the RevOps agent solve?” “Triage lead **LD-10043**—policy, score, and next action.” “Summarize Drake’s verified Vertex wins.” “How is this ADK repo structured?”
+**Try asking:** “What business problem does the RevOps agent solve?” “Triage lead **LD-10043**—policy, score, and next action.” “Summarize Drake Talley’s verified track record.” “How is this ADK repo structured?”
 
 ---
 
