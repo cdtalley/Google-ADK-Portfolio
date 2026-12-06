@@ -31,7 +31,7 @@ Not a slideshow—a **runnable agent app**:
 - **Web UI** (`recruiter_demo/`): **Vite + React** chat plus **trace replay** of tool calls and agent authors against `adk api_server` (`POST /run`).
 - **No Google bill required to try it:** when **`GOOGLE_API_KEY` is missing or still a placeholder** (e.g. `YOUR_..._HERE`), agents use **`ollama/llama3.2:latest`** via ADK’s **LiteLLM** integration (`drake_talley_adk/portfolio_model.py`). Install [Ollama](https://ollama.com/), `ollama pull llama3.2`, keep **`ollama serve`** running. A **real** long key selects **`gemini-2.0-flash`**.
 - **Tool-grounded** answers: résumé facts live in `portfolio_data.py` → exposed via `portfolio_tools.py` so the model **quotes your real wins**, not hallucinated ones.
-- **Synthetic case studies** (healthcare, fintech, retail, etc.) are **deliberate ADK design exercises**—clearly separated from **verified** employment data.
+- **Synthetic case studies** (healthcare, fintech, retail, etc.) are **deliberate ADK design studies**—clearly separated from **verified** employment data.
 
 ### Run it locally
 
