@@ -1,6 +1,6 @@
 """Portfolio content for Drake Talley — GitHub-facing ADK demo.
 
-``verified_track_record`` is sourced from Drake's résumé (PDF). ``case_studies``
+``verified_track_record`` is sourced from Drake Talley's résumé (PDF). ``case_studies``
 are **synthetic** industry vignettes that illustrate ADK design patterns only.
 """
 
@@ -15,7 +15,7 @@ INVENTORY: dict[str, Any] = {
         ),
         "data_policy": (
             "**Verified:** roles, clients, metrics, and projects in "
-            "`verified_track_record` match Drake's résumé. **Synthetic:** entries in "
+            "`verified_track_record` match Drake Talley's résumé. **Synthetic:** entries in "
             "`case_studies` are fictional scenarios showing how he architects "
             "agentic systems with **Google ADK**—never substitute them for employment "
             "history in answers about real experience."
@@ -47,99 +47,100 @@ INVENTORY: dict[str, Any] = {
             "adk_docs": "https://google.github.io/adk-docs/",
         },
         "elevator_pitch": (
-            "I've delivered **predictive systems at national scale**—lead scoring "
-            "and retention on Vertex AI, **80%** reduction in a critical field-failure "
-            "class at SentriLock, **30%** fraud-detection lift on **20TB+** federal "
-            "workloads, and **RAG** on BigQuery advancing GenAI at **Morgan Stanley** "
-            "through Infosys. Today I'm **founding PrismBase AI**, building "
-            "full-stack applied AI (including **multi-agent fraud triage**), and I "
-            "publish this repo to prove **Google ADK** depth for teams betting on "
-            "Gemini and Vertex."
+            "I build production ML and LLM systems for **Fortune 500** banks and "
+            "telecom carriers through Infosys: **RAG** on BigQuery for **Morgan "
+            "Stanley**, fraud models for **U.S. Bank**, and an 8-person offshore "
+            "team at **Verizon**. Through **PrismBase AI** I build client "
+            "applications, including a Google ADK agent for an oil and gas operator. "
+            "This repo shows my **Google ADK** work in the open."
         ),
         "hiring_cta": (
-            "Open to senior **AI/ML**, **applied scientist**, and **founding engineer** "
-            "roles where ownership, cloud ML, and agentic products matter. "
+            "Open to senior **AI/ML engineer** and **data scientist** roles, and "
+            "contract work through PrismBase AI. "
             "Reach out: drake.talley.ai@gmail.com or LinkedIn."
         ),
     },
     "verified_track_record": {
-        "source": "Résumé (Drake Talley) — structured for tool-grounded answers.",
+        "source": "Résumé (Drake Talley), structured for tool-grounded answers.",
         "summary": (
-            "Senior data scientist with a strong track record delivering production-grade "
-            "machine learning on large-scale cloud platforms. Led predictive lead-scoring "
-            "and student retention for a national education services client; improved fraud "
-            "detection accuracy by **30%** on **20TB+** data; designs robust feature "
-            "engineering, cloud cost optimization, and business-facing model outcomes. "
-            "Seeking roles where data-driven decisions and measurable impact matter."
+            "Senior data scientist and AI/ML engineer with nine years in data and six "
+            "in data science and AI. Fortune 500 delivery through Infosys (Morgan "
+            "Stanley, U.S. Bank, Wells Fargo, Verizon, Lumen), federal fraud "
+            "detection on **20TB+** of data (**+30%** accuracy), and client "
+            "applications through PrismBase AI: a biotech LC-MS fleet monitor, a "
+            "higher-education churn model rebuilt after removing target leakage "
+            "(**0.81** test AUC), and a Google ADK agent for an oil and gas operator."
         ),
         "quantified_highlights": [
-            "**+30%** fraud-detection accuracy on **20TB+** data (CyberData / SSA context; Spark, SQL, Databricks; federal security requirements).",
-            "**80%** reduction in operational events where field devices failed (SentriLock; classical ML + GCP).",
-            "**35%** reduction in operational downtime via predictive modeling and alerting (SentriLock).",
-            "**50%** cloud cost reduction through architecture and pipeline efficiency (SentriLock).",
-            "**30%** faster model rollout via Vertex AI Pipelines + Cloud Composer (SentriLock).",
-            "**30%** data-processing efficiency improvement for public-health programs (Georgia DPH).",
-            "**Three** new fraud-detection rules adopted by federal leadership after executive briefings (CyberData).",
+            "**+30%** fraud-detection accuracy on **20TB+** data (CyberData Technologies; Spark, SQL, Databricks; federal security requirements).",
+            "**0.81** test AUC on a higher-education churn model after target leakage was removed (PrismBase AI client work).",
+            "**8-person** offshore data science team led at Verizon, feeding monthly chaos-engineering reports (Infosys).",
+            "RAG document search across **millions** of financial documents (Morgan Stanley, via Infosys).",
         ],
         "enterprise_footprint": (
-            "Delivered through **Infosys**: **Morgan Stanley** (RAG / enterprise search "
-            "on BigQuery with LangChain + GPT-3), **Wells Fargo** (DAQC / remediation "
-            "governance), **US Bank** (fraud models), **Verizon** (Chaos Engineering "
-            "reporting; led **8-person** offshore team), **Lumen** (fulfillment ML). "
-            "**Robert Half / Collegis**: student retention + lead scoring on **Vertex AI**. "
-            "**SentriLock**: enterprise ML on **2.5TB+** production data."
+            "Delivered through **Infosys**: **Morgan Stanley** (RAG document search "
+            "on BigQuery with LangChain and GPT), **Wells Fargo** (quality-control "
+            "review of Digital Analytics work), **US Bank** (fraud models on the live "
+            "payment scoring path), **Verizon** (chaos-engineering reporting; led an "
+            "**8-person** offshore team), **Lumen** (fulfillment-risk models). "
+            "Through **PrismBase AI**: a biotech LC-MS monitor, a higher-education "
+            "churn model, and an oil and gas Google ADK agent."
         ),
         "roles": [
             {
-                "company": "PrismBase AI LLC",
-                "title": "Founder",
-                "dates": "Mar 2026 – Present",
+                "company": "prismbase.ai",
+                "title": "Principal AI Engineer, Contract",
+                "dates": "Jan 2026 – Present",
                 "location": "Remote",
                 "highlights": [
-                    "**Privacy & compliance**: applied data privacy, security, and compliance practices; modeling and integrations stayed **NDA-aligned** with client policies.",
-                    "End-to-end **biotech application**: requirements through production-ready delivery—system design, backend services, frontend workflows, deployment planning.",
-                    "Architected core **product stack**: scalable **APIs**, data flows, and user-facing features from client goals.",
-                    "Backend logic, **integrations**, and **data pipelines** for ingestion, processing, and reporting across the lifecycle.",
-                    "Solo **contract engineer**: product scoping, technical tradeoffs, iterative delivery, and client communication.",
+                    "Built a real-time **LC-MS** monitoring application for a biotech client on a live fleet of instruments: interpretable scoring from rolling TIC CV% and intensity, Streamlit, Thermo .raw replay (under NDA).",
+                    "Rebuilt a higher-education client's churn pipeline after a stalled \"not enough data\" verdict: removed target leakage, rebuilt prediction-time features with PII redaction, reached **0.81** test AUC, shipped Looker Studio outputs.",
+                    "Built a **Google ADK** agent for an oil and gas client as sole engineer under NDA: text, speech and photos in, cleaned data loaded into WellView. Engineering complete, deploying on Google Cloud.",
+                    "Built **LangGraph** and **LangChain** specialist-agent workflows with typed state and replayable run history, and REST and WebSocket services with API key auth and rate limiting.",
                 ],
             },
             {
-                "company": "Robert Half (client: national higher-ed services org)",
-                "title": "Senior Data Scientist",
-                "dates": "Jan 2026 – Feb 2026",
+                "company": "Independent AI Engineering and Open-Source Projects",
+                "title": "Independent AI Engineer",
+                "dates": "Mar 2025 – Dec 2025",
                 "location": "Remote",
                 "highlights": [
-                    "Contract DS: **Python**, **SQL**, **Git**, **Vertex AI Workbench** on enrollment + performance data—insights for program and operational decisions.",
-                    "**Vertex AI** end-to-end ML (prep → train → evaluate → deploy/monitor): **lead scoring** + **student retention** using CRM, SIS, and digital engagement signals.",
-                    "Reusable **feature-engineering framework** for tabular data (temporal rollups, interactions, encoding, scaling/normalization) in Workbench—faster datasets, more consistent quality.",
-                    "Classical ML (logistic regression, tree-based methods, ensembles) tuned under **sparse data**; explainable predictions for enrollment forecasting and planning.",
+                    "Public GitHub repositories only; no client or employer claimed for this period.",
+                    "Built LangChain_Enterprise_Dashboard, GameEdge-Intelligence, and computer-vision and RAG projects.",
                 ],
             },
             {
                 "company": "SentriLock",
-                "title": "Data Scientist",
+                "title": "Data Scientist (Contract, Flex Hours)",
                 "dates": "Jun 2022 – Mar 2025",
                 "location": "Remote",
                 "highlights": [
-                    "Led enterprise data science on **2.5TB+** production data—**Vertex AI**, **BigQuery**, **Cloud Functions** for org-wide decision support.",
-                    "Classical ML (logistic regression, random forests, gradient-boosted methods) for **predictive maintenance** and risk—**80%** reduction in operational events where field devices failed.",
-                    "Reusable **feature pipelines** for large-scale tabular data—stability, interpretability, and lift.",
-                    "E2E ML on **Vertex AI Pipelines** + **Cloud Composer** (ingestion → features → train → evaluate → deploy); **30%** faster model rollout.",
-                    "**35%** operational downtime reduction via predictive modeling and proactive alerting; **50%** cloud infrastructure cost reduction.",
-                    "Diagnostics and explainability for executives; **Looker** dashboards; models embedded in workflows with product, engineering, and analytics.",
+                    "Lead data scientist on **2.5TB+** of production data on Google Cloud (**Vertex AI**, **BigQuery**, **Cloud Functions**).",
+                    "Company-wide train, evaluate and deploy path on **Vertex AI Pipelines** and **Cloud Composer**; model rollout time down **30%**.",
+                    "Predictive maintenance and risk models on device telemetry cut failures **80%** and downtime **35%**; cloud cost down **50%**.",
+                    "Shared feature sets for large tabular problems; Looker dashboards for real estate associations and customers.",
                 ],
             },
             {
                 "company": "Infosys",
-                "title": "Senior Data Science Consultant",
+                "title": "Senior Data Science Consultant (Contract, Concurrent)",
                 "dates": "Jun 2022 – Feb 2024",
-                "location": "",
+                "location": "Remote",
                 "highlights": [
-                    "**Morgan Stanley**: **RAG** (**LangChain**, **GPT-3**, **BigQuery**) for NLP-driven enterprise search across **millions** of financial documents.",
-                    "**Lumen**: predictive fulfillment ML; **US Bank**: fraud detection (anomaly + classification); **Wells Fargo**: **DAQC** program—validation that improved remediation accuracy and **compliance governance**.",
-                    "**Verizon**: managed **8-person** offshore DS team; monthly **Chaos Engineering** executive reports on infrastructure resilience.",
-                    "**Discovery**, solution architecture, and **executive presentations** across engagements—ML/AI translated to outcomes and ROI.",
-                    "Led a **global** DS team, mentored juniors on ML pipelines and **SQL**, on-time predictive deployments.",
+                    "**Morgan Stanley**: **RAG** (**LangChain**, **GPT**, **BigQuery**) document search across **millions** of financial documents; chunking and retrieval tuned against a client-provided labeled query set.",
+                    "**US Bank**: fraud models (anomaly detection plus supervised classification) on the live high-volume payment scoring path.",
+                    "**Wells Fargo**: quality-control review of Digital Analytics work against quality and compliance standards.",
+                    "**Lumen**: fulfillment-risk and next-best-action models. **Verizon**: led an **8-person** offshore team; monthly chaos-engineering reports with an executive briefing.",
+                    "Technical discovery, solution architecture, and executive presentations on those engagements.",
+                ],
+            },
+            {
+                "company": "Chegg Skills (formerly Thinkful)",
+                "title": "Data Science Mentor (Part-Time, Concurrent)",
+                "dates": "May 2022 – Oct 2023",
+                "location": "Remote",
+                "highlights": [
+                    "Mentored fewer than 10 students part-time in recurring 1:1 sessions; capstone code and analysis reviews in Python and SQL.",
                 ],
             },
             {
@@ -148,33 +149,19 @@ INVENTORY: dict[str, Any] = {
                 "dates": "Jan 2021 – Jun 2022",
                 "location": "Remote",
                 "highlights": [
-                    "**30%** fraud-detection accuracy improvement; production **Python** ML on **20TB+** under federal security requirements—**Spark**, **SQL**, **Databricks**.",
-                    "**SSA** fraud-prevention context: briefings that turned ML into operational/policy recommendations; **three** new fraud-detection rules adopted by federal leadership.",
-                    "**VLDB** architecture: **Azure**, **Spark**, **Kafka** for ingestion, feature engineering, and real-time fraud detection.",
-                    "Mission-critical systems at scale; **Agile** cross-functional teams; **PyTorch** + **Python** for development, evaluation, compliance alignment.",
-                    "**LangChain** integrated into NLP pipeline prototypes and shared libraries for document intelligence and compliance monitoring.",
-                ],
-            },
-            {
-                "company": "Thinkful",
-                "title": "Data Science Mentor",
-                "dates": "Jan 2019 – Jan 2020",
-                "location": "Remote",
-                "highlights": [
-                    "Mentored **Python**, **PyTorch**, **SQL** on supervised/unsupervised projects—curriculum focused on real-world business solutions.",
-                    "Hands-on **Azure**, **Databricks**, **Spark**, **Kafka** for scalable pipelines and experimentation.",
-                    "Applied **NLP** and **LLM** project design; **Agile** iteration and rapid feedback loops.",
+                    "Raised fraud detection accuracy **30%** on **20TB+** databases under federal security requirements; moved models from SAS to Python (Spark, SQL, Databricks).",
+                    "Built ingestion, feature engineering and real-time fraud detection pipelines on distributed Spark clusters (Azure, Spark, Kafka).",
+                    "Built NLP pipeline prototypes and shared libraries for federal document intelligence and compliance monitoring.",
                 ],
             },
             {
                 "company": "Georgia Department of Public Health",
                 "title": "Data Analyst",
-                "dates": "Apr 2017 – Jan 2020",
-                "location": "Augusta-Richmond County, GA",
+                "dates": "Apr 2017 – Dec 2020",
+                "location": "Augusta, GA",
                 "highlights": [
-                    "**30%** data-processing efficiency for public-health programs—**Python**, **SQL**, **Spark** on large biometric and health datasets.",
-                    "**Databricks** + **Azure** automated pipelines—ingestion and reporting with **HIPAA** compliance.",
-                    "ML and **SAS** for epidemiological studies—trends, predictive models, outbreak anticipation, resource allocation.",
+                    "Cut reporting cycle time **30%** by replacing manual processing with Python and SQL on public health data.",
+                    "Built data visualizations and recurring reports used in operational decisions, in HIPAA-compliant systems.",
                 ],
             },
         ],
@@ -182,7 +169,7 @@ INVENTORY: dict[str, Any] = {
             {
                 "name": "fraud-agent-orchestrator",
                 "url": "https://github.com/cdtalley/fraud-agent-orchestrator",
-                "period": "Mar 2026 – Present",
+                "period": "",
                 "one_liner": (
                     "Multi-agent fraud triage (**Intake → RiskScoring → Policy**), "
                     "FastAPI, React/Three.js console, hash-chained audit trail, PII "
@@ -192,7 +179,7 @@ INVENTORY: dict[str, Any] = {
             {
                 "name": "Student-Prediction (Collegis Education)",
                 "url": "https://github.com/cdtalley/Student-Prediction",
-                "period": "Jan 2026 – Feb 2026",
+                "period": "",
                 "one_liner": (
                     "**Collegis**: three-stage retention + lead ensemble (**XGBoost**, **LightGBM**); "
                     "**29-feature** lead-scoring model; **FastAPI** + **Next.js 14** + **Superset**; "
@@ -285,16 +272,15 @@ INVENTORY: dict[str, Any] = {
     "signature_claims": [
         {
             "claim": (
-                "Drake combines **Fortune-scale delivery** (Wall Street RAG, federal "
-                "fraud TB-scale ML, national ed-tech Vertex deployments) with **hands-on "
-                "agent engineering**—this ADK repo and **fraud-agent-orchestrator** are "
-                "the proof he can own the **next** generation of products, not just "
-                "batch scores."
+                "Drake Talley combines **Fortune 500 delivery** (RAG at Morgan Stanley, "
+                "fraud models at U.S. Bank, federal fraud ML at 20TB+) with **hands-on "
+                "agent engineering**: this ADK repo and **fraud-agent-orchestrator** "
+                "show how he builds agent systems with tools, policy gates and audit trails."
             ),
             "evidence_hooks": [
-                "**Morgan Stanley** GenAI search via **Infosys** (LangChain + GPT-3 + BigQuery).",
-                "**SentriLock**: **80%** field-failure reduction; **50%** cloud savings; Vertex pipelines.",
-                "**CyberData**: **+30%** fraud accuracy on **20TB+**; federal leadership adopted **three** rules.",
+                "**Morgan Stanley** RAG document search via **Infosys** (LangChain + GPT + BigQuery).",
+                "**U.S. Bank** fraud models on the live payment scoring path (via Infosys).",
+                "**CyberData**: **+30%** fraud accuracy on **20TB+** under federal security requirements.",
                 "Public **multi-agent** systems: `fraud-agent-orchestrator` (OPA, audit trail); this **ADK** portfolio.",
             ],
         }
@@ -522,7 +508,7 @@ INVENTORY: dict[str, Any] = {
             "testable, reviewable.",
         ],
         "evaluation": [
-            "At **SentriLock** and on federal fraud work, success meant **measured lift**, "
+            "On federal fraud work, success meant **measured lift**, "
             "explainability, and exec trust—not leaderboard scores alone.",
             "Portfolio **case_studies** are synthetic; **verified_track_record** is where "
             "real metrics live.",
