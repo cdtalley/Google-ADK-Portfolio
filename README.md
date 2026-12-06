@@ -4,7 +4,7 @@
 
 **Founder, PrismBase AI LLC** (2026–present). **Builder**, not deck-builder: full-stack applied AI, multi-agent orchestration, and this **live [Google ADK](https://google.github.io/adk-docs/)** portfolio you can run in a browser.
 
-| [LinkedIn](https://www.linkedin.com/in/drake-talley) | [GitHub](https://github.com/cdtalley) | [draketalley.ai](https://draketalley.ai/) | **drake.talley.ai@gmail.com** | **+1 (706) 264-2708** |
+| [LinkedIn](https://www.linkedin.com/in/drake-talley) | [GitHub](https://github.com/cdtalley) | [draketalley.ai](https://draketalley.ai/) | **drake.talley.ai@gmail.com** |
 
 ---
 
@@ -123,6 +123,70 @@ python -m drake_talley_adk.eval
 Optional live ADK `AgentEvaluator` (needs Gemini or Ollama): `pytest -m live tests/evals/test_live_adk_eval.py`.
 
 **Try asking:** “What business problem does the RevOps agent solve?” “Triage lead **LD-10043**—policy, score, and next action.” “Summarize Drake’s verified Vertex wins.” “How is this ADK repo structured?”
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> UI["recruiter_demo (Vite + React)<br/>chat + trace replay"]
+    U --> W["adk web (dev UI)"]
+    UI -->|"POST /run via Vite proxy"| API["adk api_server :8000"]
+    W --> API
+    API --> ROOT["drake_talley_portfolio<br/>(root_agent)"]
+    ROOT -->|transfer_to_agent| TP[technical_proof]
+    ROOT -->|transfer_to_agent| EV[executive_voice]
+    ROOT -->|transfer_to_agent| RO[revops_lead_orchestrator]
+    ROOT -->|transfer_to_agent| AO[aml_alert_orchestrator]
+    RO --> RP[revops_policy_guard] & RS[revops_scoring_analyst] & RA[revops_action_planner]
+    AO --> AP[aml_policy_specialist] & AR[aml_risk_analyst] & AD[aml_disposition_planner]
+    ROOT & TP & EV --> PT["portfolio_tools.py"] --> PD[("portfolio_data.py<br/>verified vs synthetic")]
+    RP -->|REVOPS_TOOLS_POLICY| RT["revenue_ops_tools.py"]
+    RS -->|REVOPS_TOOLS_SCORING| RT
+    RA -->|REVOPS_TOOLS_ACTIONS| RT
+    RT --> RD[("revenue_ops_data.py<br/>synthetic CRM")]
+    AP -->|AML_TOOLS_POLICY| AT["aml_alert_tools.py"]
+    AR -->|AML_TOOLS_SCORING| AT
+    AD -->|AML_TOOLS_DISPOSITION| AT
+    AT --> ADATA[("aml_alert_data.py<br/>synthetic alerts")]
+    M["portfolio_model.py"] -.->|"GOOGLE_API_KEY set: gemini-2.0-flash<br/>else: ollama/llama3.2 via LiteLLM"| ROOT
+```
+
+Three agent hierarchies share one pattern: a coordinator `Agent` with `sub_agents`, LLM-driven `transfer_to_agent`, and deterministic Python tools that own every number the model is allowed to say. See [ARCHITECTURE.md](ARCHITECTURE.md) for the tool rules.
+
+## Design decisions & tradeoffs
+
+| Decision | Why | Tradeoff |
+|---|---|---|
+| **Tools own the facts; the LLM narrates.** Résumé claims, lead scores and alert severities come from `*_tools.py` returning `dict`s with a `status` field. | Hallucinated metrics are the main failure mode for a portfolio or ops agent. Grounding makes answers checkable against source. | More tool plumbing per domain, and answers are only as complete as the data files. |
+| **Least-privilege tool partitions** (`REVOPS_TOOLS_*`, `AML_TOOLS_*`) per specialist. | A scoring agent should not be able to call a disposition tool. Partitions make that a wiring fact that tests can assert. | The orchestrator must route correctly; a mis-route fails closed instead of improvising. |
+| **LLM-driven delegation** (`transfer_to_agent`) instead of a hard-coded router. | Matches how ADK is meant to be used and keeps new specialists cheap to add. | Routing is probabilistic, so it is evaluated separately (live eval) from the deterministic tool layer (golden sessions). |
+| **Gemini or local Ollama, chosen at runtime** in `portfolio_model.py`. | Anyone can run it with no cloud bill; placeholder keys are ignored instead of failing. | Small local models route and summarize less reliably than Gemini; quality depends on the backend. |
+| **Golden trajectories in CI, live eval opt-in.** | CI stays fast, free and deterministic. Tool order, arguments and outputs are regression-tested on every push. | Golden sessions do not grade the model's prose. That needs the live `AgentEvaluator` run or an LLM-as-judge layer. |
+| **Synthetic data, clearly labeled.** Meridian Trust & Savings, the CRM leads and case studies are fictional. | Shows real operating problems (lead triage, BSA/AML alert throughput) without any client data. | Numbers from these domains illustrate behavior, not production results. |
+
+## Benchmarks / evaluation
+
+Measured on this repo at commit time (Python 3.12, `google-adk` 1.39.1, no LLM, CPU only):
+
+| Check | Result | Reproduce |
+|---|---|---|
+| Unit + graph-wiring tests | **36 passed** (live test deselected), about 0.6 s | `pytest -q -m "not live"` |
+| Golden-session trajectories | **5/5 passed**: 5 sessions, 25 ordered tool calls, 66 field-level assertions | `python -m drake_talley_adk.eval` |
+| Lint / compile | `ruff check drake_talley_adk tests`: all checks passed; `compileall` clean | see CI |
+
+Golden-session coverage by domain:
+
+| Session | Domain | Tool calls | Assertions |
+|---|---|---|---|
+| `revops_triage_ld10043` | RevOps | 7 | 20 |
+| `revops_ineligible_ld10046` | RevOps | 3 | 9 |
+| `aml_triage_alt20001` | AML | 6 | 19 |
+| `aml_clear_alt20006` | AML | 4 | 10 |
+| `portfolio_verified_grounding` | Portfolio | 5 | 8 |
+
+**Not measured here:** end-to-end routing and answer quality with a model in the loop. That is the live ADK `AgentEvaluator` suite in `tests/evals/live/` (one RevOps case, LD-10043; pass thresholds in `test_config.json` are `tool_trajectory_avg_score` 1.0 and `response_match_score` 0.2). Run it with Gemini or a local Ollama server: `pytest -m live tests/evals/test_live_adk_eval.py`. No live-eval score is published because it depends on the backend model.
 
 ---
 

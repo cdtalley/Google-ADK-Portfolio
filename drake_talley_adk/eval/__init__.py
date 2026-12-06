@@ -7,8 +7,8 @@ tools (no LLM). Optional live ADK ``AgentEvaluator`` runs are gated behind
 
 from __future__ import annotations
 
-from .runner import GoldenSessionResult, load_golden_sessions, run_golden_session
 from .registry import TOOL_REGISTRY, resolve_tool
+from .runner import GoldenSessionResult, load_golden_sessions, run_golden_session
 
 __all__ = [
     "TOOL_REGISTRY",

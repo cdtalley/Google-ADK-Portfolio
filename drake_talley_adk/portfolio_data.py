@@ -38,7 +38,6 @@ INVENTORY: dict[str, Any] = {
         ),
         "location": "Acworth, GA, USA (remote-friendly)",
         "contact": {
-            "phone": "+1 (706) 264-2708",
             "email": "drake.talley.ai@gmail.com",
         },
         "profiles": {

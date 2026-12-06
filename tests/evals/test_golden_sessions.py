@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-
 from drake_talley_adk.eval import load_golden_sessions, run_golden_session
 from drake_talley_adk.eval.assertions import assert_expect
 from drake_talley_adk.eval.registry import TOOL_REGISTRY, partition_allows
