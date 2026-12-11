@@ -36,9 +36,9 @@ INVENTORY: dict[str, Any] = {
             "to **multi-agent** products with audit trails, policy gates, and "
             "**Google ADK**-style orchestration."
         ),
-        "location": "Acworth, GA, USA (remote-friendly)",
+        "location": "Atlanta, GA, USA (remote-friendly)",
         "contact": {
-            "email": "drake.talley.ai@gmail.com",
+            "linkedin": "https://www.linkedin.com/in/drake-talley",
         },
         "profiles": {
             "linkedin": "https://www.linkedin.com/in/drake-talley",
@@ -57,7 +57,7 @@ INVENTORY: dict[str, Any] = {
         "hiring_cta": (
             "Open to senior **AI/ML engineer** and **data scientist** roles, and "
             "contract work through PrismBase AI. "
-            "Reach out: drake.talley.ai@gmail.com or LinkedIn."
+            "Reach out on LinkedIn."
         ),
     },
     "verified_track_record": {
