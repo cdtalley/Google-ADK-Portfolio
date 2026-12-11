@@ -4,7 +4,7 @@ Senior data scientist and AI/ML engineer. I build production ML and LLM systems 
 
 This repository is the public side of my Google ADK work: multi-agent apps with tools, tool-grounded answers and golden-session evals that you can run in a browser. Client code is under NDA and is not here.
 
-| [LinkedIn](https://www.linkedin.com/in/drake-talley) | [GitHub](https://github.com/cdtalley) | [draketalley.ai](https://draketalley.ai/) | **drake.talley.ai@gmail.com** |
+| [LinkedIn](https://www.linkedin.com/in/drake-talley) | [GitHub](https://github.com/cdtalley) | [draketalley.ai](https://draketalley.ai/) |
 
 ---
 
@@ -17,7 +17,7 @@ This repository is the public side of my Google ADK work: multi-agent apps with 
 
 **Education:** **University of Georgia**, B.S., GPA **3.8** · **Thinkful** Data Science intensive  
 
-**Location:** Acworth, GA — **remote-friendly**
+**Location:** Atlanta, GA — **remote-friendly**
 
 ---
 
@@ -231,7 +231,7 @@ pytest
 
 ## Disclosure
 
-Synthetic vignettes in `case_studies` are **fictional** scenarios for **ADK** pattern demos. **RevOps** rows in `revenue_ops_data.py` and **Meridian BSA/AML** rows in `aml_alert_data.py` are **demo records** only. **Employment, clients, and quantitative claims** in `verified_track_record` are transcribed from Drake’s résumé for tool-grounded responses.
+Synthetic vignettes in `case_studies` are **fictional** scenarios for **ADK** pattern demos. **RevOps** rows in `revenue_ops_data.py` and **Meridian BSA/AML** rows in `aml_alert_data.py` are **demo records** only. **Employment, clients, and quantitative claims** in `verified_track_record` are transcribed from Drake Talley’s résumé for tool-grounded responses.
 
 ADK **Web** is [development-only per Google](https://google.github.io/adk-docs/); production = Cloud Run, Vertex AI Agent Engine, or `adk api_server` patterns from ADK docs.
 
