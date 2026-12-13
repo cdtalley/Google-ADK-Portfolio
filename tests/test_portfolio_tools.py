@@ -18,6 +18,12 @@ def test_verified_track_record_shape() -> None:
     assert "summary" in v
     assert isinstance(v["roles"], list)
     assert len(v["roles"]) >= 1
+    degrees = [e["degree"] for e in v["education"]]
+    assert "Bachelor of Science" in degrees
+    assert "Bachelor's of Science" not in degrees
+    blob = v["summary"] + " " + v["enterprise_footprint"]
+    assert "quality-control review" in blob
+    assert "Wells Fargo" in blob
 
 
 def test_list_case_study_slugs_nonempty() -> None:

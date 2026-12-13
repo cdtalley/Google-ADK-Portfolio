@@ -63,17 +63,20 @@ INVENTORY: dict[str, Any] = {
     "verified_track_record": {
         "source": "Résumé (Drake Talley), structured for tool-grounded answers.",
         "summary": (
-            "Senior data scientist and AI/ML engineer with nine years in data and six "
-            "in data science and AI. Fortune 500 delivery through Infosys (Morgan "
-            "Stanley, U.S. Bank, Wells Fargo, Verizon, Lumen), federal fraud "
-            "detection on **20TB+** of data (**+30%** accuracy), and client "
-            "applications through PrismBase AI: a biotech LC-MS fleet monitor, a "
-            "higher-education churn model rebuilt after removing target leakage "
-            "(**0.81** test AUC), and a Google ADK agent for an oil and gas operator."
+            "Senior data scientist and AI/ML engineer with nine years in data. "
+            "Through Infosys: RAG search for Morgan Stanley, fraud models on the "
+            "U.S. Bank live payment path, an 8-person offshore team at Verizon, "
+            "fulfillment-risk models for Lumen, and quality-control review of "
+            "Wells Fargo Digital Analytics. Federal fraud detection on **20TB+** "
+            "of data (**+30%** accuracy). Client applications through PrismBase AI: "
+            "a biotech LC-MS fleet monitor, a **Collegis Education** churn and "
+            "student-outreach model rebuilt after removing target leakage "
+            "(**0.81** test AUC, Looker Studio, model output into Salesforce), "
+            "and a Google ADK agent for an oil and gas operator."
         ),
         "quantified_highlights": [
             "**+30%** fraud-detection accuracy on **20TB+** data (CyberData Technologies; Spark, SQL, Databricks; federal security requirements).",
-            "**0.81** test AUC on a higher-education churn model after target leakage was removed (PrismBase AI client work).",
+            "**0.81** test AUC on a **Collegis Education** churn and student-outreach model after target leakage was removed (PrismBase AI; Looker Studio for leadership; model output into Salesforce).",
             "**8-person** offshore data science team led at Verizon, feeding monthly chaos-engineering reports (Infosys).",
             "RAG document search across **millions** of financial documents (Morgan Stanley, via Infosys).",
         ],
@@ -83,8 +86,8 @@ INVENTORY: dict[str, Any] = {
             "review of Digital Analytics work), **US Bank** (fraud models on the live "
             "payment scoring path), **Verizon** (chaos-engineering reporting; led an "
             "**8-person** offshore team), **Lumen** (fulfillment-risk models). "
-            "Through **PrismBase AI**: a biotech LC-MS monitor, a higher-education "
-            "churn model, and an oil and gas Google ADK agent."
+            "Through **PrismBase AI**: a biotech LC-MS monitor, a **Collegis Education** "
+            "churn and student-outreach model, and an oil and gas Google ADK agent."
         ),
         "roles": [
             {
@@ -94,9 +97,10 @@ INVENTORY: dict[str, Any] = {
                 "location": "Remote",
                 "highlights": [
                     "Built a real-time **LC-MS** monitoring application for a biotech client on a live fleet of instruments: interpretable scoring from rolling TIC CV% and intensity, Streamlit, Thermo .raw replay (under NDA).",
-                    "Rebuilt a higher-education client's churn pipeline after a stalled \"not enough data\" verdict: removed target leakage, rebuilt prediction-time features with PII redaction, reached **0.81** test AUC, shipped Looker Studio outputs.",
+                    "Built student-outreach and churn pipelines for **Collegis Education** on CRM, Google Analytics, and SIS data: inherited a stalled \"not enough data\" verdict, removed target leakage, rebuilt prediction-time features with PII redaction, reached **0.81** test AUC, shipped Looker Studio outputs for leadership, and the model output went into Salesforce.",
                     "Built a **Google ADK** agent for an oil and gas client as sole engineer under NDA: text, speech and photos in, cleaned data loaded into WellView. Engineering complete, deploying on Google Cloud.",
-                    "Built **LangGraph** and **LangChain** specialist-agent workflows with typed state and replayable run history, and REST and WebSocket services with API key auth and rate limiting.",
+                    "Built **LangGraph** and **LangChain** specialist-agent workflows with typed state, conditional edges, and replayable run history.",
+                    "Built the REST and WebSocket service layer reused across engagements: API key auth, per-IP rate limiting, request correlation IDs, and separate liveness and readiness checks.",
                 ],
             },
             {
@@ -106,7 +110,9 @@ INVENTORY: dict[str, Any] = {
                 "location": "Remote",
                 "highlights": [
                     "Public GitHub repositories only; no client or employer claimed for this period.",
-                    "Built LangChain_Enterprise_Dashboard, GameEdge-Intelligence, and computer-vision and RAG projects.",
+                    "Built an enterprise LangChain workbench with multi-agent routing, hybrid RAG, and local LLMs.",
+                    "Built **GameEdge-Intelligence**, a sports-betting analytics platform with BERT sentiment analysis, RFM segmentation, churn modeling, FastAPI, Next.js, and WebSocket feeds.",
+                    "Built computer-vision and RAG projects including VisionDetect (object detection behind a REST inference API), a fall-risk detector using MediaPipe pose estimation, and a local LangChain plus FAISS RAG demo.",
                 ],
             },
             {
@@ -118,7 +124,7 @@ INVENTORY: dict[str, Any] = {
                     "Lead data scientist on **2.5TB+** of production data on Google Cloud (**Vertex AI**, **BigQuery**, **Cloud Functions**).",
                     "Company-wide train, evaluate and deploy path on **Vertex AI Pipelines** and **Cloud Composer**; model rollout time down **30%**.",
                     "Predictive maintenance and risk models on device telemetry cut failures **80%** and downtime **35%**; cloud cost down **50%**.",
-                    "Shared feature sets for large tabular problems; Looker dashboards for real estate associations and customers.",
+                    "Built shared, vetted feature sets for large tabular problems so each new model started from trusted signals, plus listing and access-event data products and Looker dashboards for real estate associations and customers.",
                 ],
             },
             {
@@ -136,11 +142,12 @@ INVENTORY: dict[str, Any] = {
             },
             {
                 "company": "Chegg Skills (formerly Thinkful)",
-                "title": "Data Science Mentor (Part-Time, Concurrent)",
+                "title": "Mentor",
                 "dates": "May 2022 – Oct 2023",
                 "location": "Remote",
                 "highlights": [
-                    "Mentored fewer than 10 students part-time in recurring 1:1 sessions; capstone code and analysis reviews in Python and SQL.",
+                    "Part-time **Mentor**, concurrent with a data science role. Mentored under 10 students in recurring 1:1 sessions.",
+                    "Capstone code and analysis reviews in Python and SQL: data cleaning, feature construction, model choice, and evaluation criteria.",
                 ],
             },
             {
@@ -151,7 +158,7 @@ INVENTORY: dict[str, Any] = {
                 "highlights": [
                     "Raised fraud detection accuracy **30%** on **20TB+** databases under federal security requirements; moved models from SAS to Python (Spark, SQL, Databricks).",
                     "Built ingestion, feature engineering and real-time fraud detection pipelines on distributed Spark clusters (Azure, Spark, Kafka).",
-                    "Built NLP pipeline prototypes and shared libraries for federal document intelligence and compliance monitoring.",
+                    "Built NLP pipeline prototypes and shared libraries for federal document intelligence and compliance monitoring (Python, Spark, Azure).",
                 ],
             },
             {
@@ -167,64 +174,54 @@ INVENTORY: dict[str, Any] = {
         ],
         "featured_projects": [
             {
-                "name": "fraud-agent-orchestrator",
-                "url": "https://github.com/cdtalley/fraud-agent-orchestrator",
+                "name": "FieldBrief",
+                "url": "https://github.com/cdtalley/FieldBrief",
                 "period": "",
                 "one_liner": (
-                    "Multi-agent fraud triage (**Intake → RiskScoring → Policy**), "
-                    "FastAPI, React/Three.js console, hash-chained audit trail, PII "
-                    "minimization, **OPA** governance, optional **Ollama** for air-gapped."
+                    "Forward-deployed demo on synthetic utility telemetry: cited field "
+                    "briefs, human approval on the write path, and a golden-set regression gate."
                 ),
             },
             {
-                "name": "Student-Prediction (Collegis Education)",
-                "url": "https://github.com/cdtalley/Student-Prediction",
+                "name": "leakage-audit",
+                "url": "https://github.com/cdtalley/leakage-audit",
                 "period": "",
                 "one_liner": (
-                    "**Collegis**: three-stage retention + lead ensemble (**XGBoost**, **LightGBM**); "
-                    "**29-feature** lead-scoring model; **FastAPI** + **Next.js 14** + **Superset**; "
-                    "Docker + **config.yaml**; REST API into client CRM."
+                    "Library and CLI that flags target, temporal, and post-outcome leakage. "
+                    "The public code runs on synthetic data. It followed the **Collegis Education** "
+                    "churn engagement, where an inherited model used a post-outcome column."
                 ),
             },
             {
-                "name": "Enterprise LangChain AI Workbench",
-                "url": "https://github.com/cdtalley/LangChain_Enterprise_Dashboard",
+                "name": "governed-text2sql",
+                "url": "https://github.com/cdtalley/governed-text2sql",
                 "period": "",
                 "one_liner": (
-                    "Modular enterprise AI: Docker, CI/CD, **Azure ML**, hybrid **multi-agent RAG**, "
-                    "SQL/Databricks/Spark retrieval, security hardening, telemetry APIs."
+                    "LLM-written SQL is parsed and allowlisted before it runs on a "
+                    "read-only connection. The database in the repo is synthetic."
                 ),
             },
             {
-                "name": "Data Science Portfolio",
-                "url": "https://github.com/cdtalley/Data-Science-Portfolio",
-                "period": "2020",
+                "name": "agent-eval-harness",
+                "url": "https://github.com/cdtalley/agent-eval-harness",
+                "period": "",
                 "one_liner": (
-                    "Production-style risk/churn/ops ML with leakage controls, SHAP, "
-                    "Streamlit dashboard, LangChain+RAG demo script."
-                ),
-            },
-            {
-                "name": "VisionDetect",
-                "url": "https://github.com/cdtalley/AI-and-ComputerVision-Development-Project-VisionDetect-",
-                "period": "2025",
-                "one_liner": (
-                    "Modular CV framework: config-driven training, Faster R-CNN-style "
-                    "backends, CLI, REST inference JSON API."
+                    "CI regression gate for tool-using agents: golden tool-call checks "
+                    "and an LLM judge scored on a held-out split. Synthetic cases."
                 ),
             },
         ],
         "education": [
             {
                 "institution": "University of Georgia",
-                "degree": "Bachelor's of Science",
+                "degree": "Bachelor of Science",
                 "dates": "Aug 2011 – May 2015",
                 "detail": "Athens, GA — GPA **3.8**",
             },
             {
-                "institution": "Thinkful",
-                "degree": "Bootcamp, Data Science",
-                "dates": "2020",
+                "institution": "Chegg Skills (formerly Thinkful)",
+                "degree": "Data Science Bootcamp",
+                "dates": "2019 – 2020",
                 "detail": "",
             },
         ],
@@ -514,8 +511,8 @@ INVENTORY: dict[str, Any] = {
             "real metrics live.",
         ],
         "leadership": [
-            "At **Verizon** via Infosys I ran an **8-person** offshore team; globally I "
-            "mentored juniors and owned exec-facing outcomes.",
+            "At **Verizon** via Infosys I led an **8-person** offshore data science team "
+            "whose models fed the monthly resilience briefing.",
             "I translate model behavior into **policy and operations**—rules adopted, "
             "downtime avoided, dollars saved.",
         ],
