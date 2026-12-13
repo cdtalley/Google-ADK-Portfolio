@@ -13,25 +13,25 @@ This repository is the public side of my Google ADK work: multi-agent apps with 
 - **Fortune 500 client work (via Infosys):** RAG document search for **Morgan Stanley** (LangChain, GPT, BigQuery); fraud models on **U.S. Bank**'s live payment scoring path; quality-control review of **Wells Fargo** Digital Analytics; an 8-person offshore data science team at **Verizon**.
 - **Federal and cloud:** **+30%** fraud-detection accuracy on **20 TB+** of federal data (CyberData Technologies); production ML on **Google Cloud** with Vertex AI Pipelines, BigQuery and Cloud Functions.
 - **Google ADK in client work (PrismBase AI):** a multimodal agent for an oil and gas operator that takes text, speech and photos and loads cleaned records into WellView. Engineering complete, deploying on Google Cloud. Client code is under NDA and is not in this repository.
-- **Agentic AI (today):** Public [**fraud-agent-orchestrator**](https://github.com/cdtalley/fraud-agent-orchestrator)—**Intake → Risk → Policy** multi-agent flow, **FastAPI**, **OPA**, tamper-evident audit trail, **PII minimization**, optional **Ollama** for air-gapped. **This repo** proves the same architectural discipline on **Google ADK** (Gemini, `sub_agents`, tool-grounded answers).
+- **Agentic AI (today):** Public [**fraud-agent-orchestrator**](https://github.com/cdtalley/fraud-agent-orchestrator), **Intake → Risk → Policy** multi-agent flow, **FastAPI**, **OPA**, tamper-evident audit trail, **PII minimization**, optional **Ollama** for air-gapped. **This repo** proves the same architectural discipline on **Google ADK** (Gemini, `sub_agents`, tool-grounded answers).
 
 **Education:** **University of Georgia**, B.S., GPA **3.8** · **Thinkful** Data Science intensive  
 
-**Location:** Atlanta, GA — **remote-friendly**
+**Location:** Atlanta, GA, **remote-friendly**
 
 ---
 
 ## This repository (Google ADK)
 
-Not a slideshow—a **runnable agent app**:
+Not a slideshow, a **runnable agent app**:
 
 - **Multi-agent** `root_agent` + specialists (`technical_proof`, `executive_voice`) with LLM-driven **transfer**.
-- **RevOps lead triage** subsystem (`revops_lead_orchestrator`): addresses a **real** operating problem—**prioritizing finite sales capacity on policy-safe, high-intent inbound leads**—using **function tools** over a **synthetic** CRM (`revenue_ops_data.py`). Specialists: **policy / scoring / next-best-action**.
-- **Meridian BSA/AML alert triage** (`aml_alert_orchestrator`): **Meridian Trust & Savings (synthetic)**—**real-class** financial-crime ops problem (**analyst throughput**, **escalation**, **auditable reasons**) over **synthetic** alerts (`aml_alert_data.py`). Specialists: **policy / risk severity / disposition** with partitioned `AML_TOOLS_*`.
+- **RevOps lead triage** subsystem (`revops_lead_orchestrator`): addresses a **real** operating problem, **prioritizing finite sales capacity on policy-safe, high-intent inbound leads**, using **function tools** over a **synthetic** CRM (`revenue_ops_data.py`). Specialists: **policy / scoring / next-best-action**.
+- **Meridian BSA/AML alert triage** (`aml_alert_orchestrator`): **Meridian Trust & Savings (synthetic)**, **real-class** financial-crime ops problem (**analyst throughput**, **escalation**, **auditable reasons**) over **synthetic** alerts (`aml_alert_data.py`). Specialists: **policy / risk severity / disposition** with partitioned `AML_TOOLS_*`.
 - **Web UI** (`recruiter_demo/`): **Vite + React** chat plus **trace replay** of tool calls and agent authors against `adk api_server` (`POST /run`).
 - **No Google bill required to try it:** when **`GOOGLE_API_KEY` is missing or still a placeholder** (e.g. `YOUR_..._HERE`), agents use **`ollama/llama3.2:latest`** via ADK’s **LiteLLM** integration (`drake_talley_adk/portfolio_model.py`). Install [Ollama](https://ollama.com/), `ollama pull llama3.2`, keep **`ollama serve`** running. A **real** long key selects **`gemini-2.0-flash`**.
 - **Tool-grounded** answers: résumé facts live in `portfolio_data.py` → exposed via `portfolio_tools.py` so the model **quotes your real wins**, not hallucinated ones.
-- **Synthetic case studies** (healthcare, fintech, retail, etc.) are **deliberate ADK design studies**—clearly separated from **verified** employment data.
+- **Synthetic case studies** (healthcare, fintech, retail, etc.) are **deliberate ADK design studies**, clearly separated from **verified** employment data.
 
 ### Run it locally
 
@@ -45,7 +45,7 @@ pip install -r requirements.txt
 
 | Mode | What to do |
 |------|------------|
-| **Local / no Google API** | Install [Ollama](https://ollama.com/), run `ollama pull llama3.2`, keep **`ollama serve`** running. **Delete** `GOOGLE_API_KEY` from `.env` or leave only a placeholder — fake/short keys are ignored so routing stays on **`ollama/llama3.2:latest`**. |
+| **Local / no Google API** | Install [Ollama](https://ollama.com/), run `ollama pull llama3.2`, keep **`ollama serve`** running. **Delete** `GOOGLE_API_KEY` from `.env` or leave only a placeholder, fake/short keys are ignored so routing stays on **`ollama/llama3.2:latest`**. |
 | **Gemini API** | Copy **`env.example`** → **`.env`** and set **`GOOGLE_API_KEY`** ([AI Studio](https://aistudio.google.com/app/apikey)). Agents use **`gemini-2.0-flash`**. |
 
 Override anytime: **`PORTFOLIO_ADK_MODEL`** (see `env.example` and `drake_talley_adk/portfolio_model.py`).
@@ -58,7 +58,7 @@ Open `http://localhost:8000` → select **`drake_talley_adk`**.
 
 ### Web UI (`recruiter_demo`)
 
-Terminal **A** — from this repo root (folder that contains `drake_talley_adk/`):
+Terminal **A**, from this repo root (folder that contains `drake_talley_adk/`):
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -74,9 +74,9 @@ npm install
 npm run dev
 ```
 
-Open **`http://localhost:5173`** (use **`npm run dev`** — do not open `file://` or a static build without the proxy). The dev server **proxies** `/run_sse` and `/apps` to ADK and **strips the `Origin` header** so you avoid ADK’s `403 Forbidden: origin not allowed` on POST.
+Open **`http://localhost:5173`** (use **`npm run dev`**, do not open `file://` or a static build without the proxy). The dev server **proxies** `/run_sse` and `/apps` to ADK and **strips the `Origin` header** so you avoid ADK’s `403 Forbidden: origin not allowed` on POST.
 
-Use **preset prompts** for one-click demos. The UI calls ADK **`POST /run`** (full event list per turn), then **replays** each event into the **Trace** panel so you see tools and agents step-by-step—**reliable** behind Vite’s proxy (SSE streaming is optional and often buffered in dev).
+Use **preset prompts** for one-click demos. The UI calls ADK **`POST /run`** (full event list per turn), then **replays** each event into the **Trace** panel so you see tools and agents step-by-step, **reliable** behind Vite’s proxy (SSE streaming is optional and often buffered in dev).
 
 **If you still see “origin not allowed”:** restart Vite after `git pull`, or run ADK with explicit CORS:  
 `adk api_server --port 8000 --allow_origins http://localhost:5173 --allow_origins http://127.0.0.1:5173`
@@ -89,10 +89,10 @@ Use **preset prompts** for one-click demos. The UI calls ADK **`POST /run`** (fu
 
 **Copy-paste prompts** (each proves a different capability):
 
-1. **Verified résumé grounding** — “Use **get_verified_track_record** and give three bullets from Drake Talley’s verified track record. Do not invent metrics.”
-2. **Synthetic case study (ADK patterns)** — “Call **list_case_study_slugs**, then **get_case_study_by_slug** for `fintech-compliance-analyst`. Summarize the approach and label it **synthetic / illustrative**.”
-3. **RevOps multi-agent + CRM tools** — “For **revops_lead_orchestrator**: triage lead **LD-10043**—policy/eligibility, priority score and tier, and next-best action. Say explicitly that leads in `revenue_ops_data.py` are **demo records**.”
-4. **Meridian BSA/AML (synthetic bank)** — “For **aml_alert_orchestrator**: triage alert **ALT-20001**—regulatory triggers, severity tier, and recommended disposition. State that **Meridian Trust & Savings** and all alerts are **synthetic**.”
+1. **Verified résumé grounding**, “Use **get_verified_track_record** and give three bullets from Drake Talley’s verified track record. Do not invent metrics.”
+2. **Synthetic case study (ADK patterns)**, “Call **list_case_study_slugs**, then **get_case_study_by_slug** for `fintech-compliance-analyst`. Summarize the approach and label it **synthetic / illustrative**.”
+3. **RevOps multi-agent + CRM tools**, “For **revops_lead_orchestrator**: triage lead **LD-10043**, policy/eligibility, priority score and tier, and next-best action. Say explicitly that leads in `revenue_ops_data.py` are **demo records**.”
+4. **Meridian BSA/AML (synthetic bank)**, “For **aml_alert_orchestrator**: triage alert **ALT-20001**, regulatory triggers, severity tier, and recommended disposition. State that **Meridian Trust & Savings** and all alerts are **synthetic**.”
 
 **File map** (if you only read a few files):
 
@@ -113,7 +113,7 @@ Use **preset prompts** for one-click demos. The UI calls ADK **`POST /run`** (fu
 
 ### Golden-session evals (trajectory regression)
 
-Deterministic tool trajectories — **no LLM required** for CI:
+Deterministic tool trajectories, **no LLM required** for CI:
 
 ```bash
 pytest tests/evals -q
@@ -122,7 +122,7 @@ python -m drake_talley_adk.eval
 
 Optional live ADK `AgentEvaluator` (needs Gemini or Ollama): `pytest -m live tests/evals/test_live_adk_eval.py`.
 
-**Try asking:** “What business problem does the RevOps agent solve?” “Triage lead **LD-10043**—policy, score, and next action.” “Summarize Drake Talley’s verified track record.” “How is this ADK repo structured?”
+**Try asking:** “What business problem does the RevOps agent solve?” “Triage lead **LD-10043**, policy, score, and next action.” “Summarize Drake Talley’s verified track record.” “How is this ADK repo structured?”
 
 ---
 
@@ -216,7 +216,7 @@ Then open ADK docs UI against `http://localhost:8000` or run `recruiter_demo` wi
 
 ## Tests & CI
 
-**pytest** covers deterministic tools and **agent graph wiring** (sub-agent names, tool-list subsets)—**no Gemini calls**.
+**pytest** covers deterministic tools and **agent graph wiring** (sub-agent names, tool-list subsets), **no Gemini calls**.
 
 ```powershell
 pip install -r requirements.txt
