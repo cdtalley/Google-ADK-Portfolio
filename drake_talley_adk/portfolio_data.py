@@ -69,13 +69,14 @@ INVENTORY: dict[str, Any] = {
             "fulfillment-risk models for Lumen, and quality-control review of "
             "Wells Fargo Digital Analytics. Federal fraud detection on **20TB+** "
             "of data (**+30%** accuracy). Client applications through PrismBase AI: "
-            "a biotech LC-MS fleet monitor, a higher-education churn model rebuilt "
-            "after removing target leakage (**0.81** test AUC), and a Google ADK "
-            "agent for an oil and gas operator."
+            "a biotech LC-MS fleet monitor, a **Collegis Education** churn and "
+            "student-outreach model rebuilt after removing target leakage "
+            "(**0.81** test AUC, Looker Studio, model output into Salesforce), "
+            "and a Google ADK agent for an oil and gas operator."
         ),
         "quantified_highlights": [
             "**+30%** fraud-detection accuracy on **20TB+** data (CyberData Technologies; Spark, SQL, Databricks; federal security requirements).",
-            "**0.81** test AUC on a higher-education churn model after target leakage was removed (PrismBase AI client work).",
+            "**0.81** test AUC on a **Collegis Education** churn and student-outreach model after target leakage was removed (PrismBase AI; Looker Studio for leadership; model output into Salesforce).",
             "**8-person** offshore data science team led at Verizon, feeding monthly chaos-engineering reports (Infosys).",
             "RAG document search across **millions** of financial documents (Morgan Stanley, via Infosys).",
         ],
@@ -85,8 +86,8 @@ INVENTORY: dict[str, Any] = {
             "review of Digital Analytics work), **US Bank** (fraud models on the live "
             "payment scoring path), **Verizon** (chaos-engineering reporting; led an "
             "**8-person** offshore team), **Lumen** (fulfillment-risk models). "
-            "Through **PrismBase AI**: a biotech LC-MS monitor, a higher-education "
-            "churn model, and an oil and gas Google ADK agent."
+            "Through **PrismBase AI**: a biotech LC-MS monitor, a **Collegis Education** "
+            "churn and student-outreach model, and an oil and gas Google ADK agent."
         ),
         "roles": [
             {
@@ -96,8 +97,9 @@ INVENTORY: dict[str, Any] = {
                 "location": "Remote",
                 "highlights": [
                     "Built a real-time **LC-MS** monitoring application for a biotech client on a live fleet of instruments: interpretable scoring from rolling TIC CV% and intensity, Streamlit, Thermo .raw replay (under NDA).",
-                    "Rebuilt a higher-education client's churn pipeline after a stalled \"not enough data\" verdict: removed target leakage, rebuilt prediction-time features with PII redaction, reached **0.81** test AUC, shipped Looker Studio outputs.",
+                    "Built student-outreach and churn pipelines for **Collegis Education** on CRM, Google Analytics, and SIS data: inherited a stalled \"not enough data\" verdict, removed target leakage, rebuilt prediction-time features with PII redaction, reached **0.81** test AUC, shipped Looker Studio outputs for leadership, and the model output went into Salesforce.",
                     "Built a **Google ADK** agent for an oil and gas client as sole engineer under NDA: text, speech and photos in, cleaned data loaded into WellView. Engineering complete, deploying on Google Cloud.",
+                    "Built **LangGraph** and **LangChain** specialist-agent workflows with typed state, conditional edges, and replayable run history.",
                     "Built the REST and WebSocket service layer reused across engagements: API key auth, per-IP rate limiting, request correlation IDs, and separate liveness and readiness checks.",
                 ],
             },
@@ -108,7 +110,9 @@ INVENTORY: dict[str, Any] = {
                 "location": "Remote",
                 "highlights": [
                     "Public GitHub repositories only; no client or employer claimed for this period.",
-                    "Built an enterprise LangChain workbench with multi-agent routing, hybrid RAG, and local LLMs, and VisionDetect (object detection behind a REST inference API).",
+                    "Built an enterprise LangChain workbench with multi-agent routing, hybrid RAG, and local LLMs.",
+                    "Built **GameEdge-Intelligence**, a sports-betting analytics platform with BERT sentiment analysis, RFM segmentation, churn modeling, FastAPI, Next.js, and WebSocket feeds.",
+                    "Built computer-vision and RAG projects including VisionDetect (object detection behind a REST inference API), a fall-risk detector using MediaPipe pose estimation, and a local LangChain plus FAISS RAG demo.",
                 ],
             },
             {
@@ -137,6 +141,16 @@ INVENTORY: dict[str, Any] = {
                 ],
             },
             {
+                "company": "Chegg Skills (formerly Thinkful)",
+                "title": "Mentor",
+                "dates": "May 2022 – Oct 2023",
+                "location": "Remote",
+                "highlights": [
+                    "Part-time **Mentor**, concurrent with a data science role. Mentored under 10 students in recurring 1:1 sessions.",
+                    "Capstone code and analysis reviews in Python and SQL: data cleaning, feature construction, model choice, and evaluation criteria.",
+                ],
+            },
+            {
                 "company": "CyberData Technologies Inc",
                 "title": "Data Scientist",
                 "dates": "Jan 2021 – Jun 2022",
@@ -144,6 +158,7 @@ INVENTORY: dict[str, Any] = {
                 "highlights": [
                     "Raised fraud detection accuracy **30%** on **20TB+** databases under federal security requirements; moved models from SAS to Python (Spark, SQL, Databricks).",
                     "Built ingestion, feature engineering and real-time fraud detection pipelines on distributed Spark clusters (Azure, Spark, Kafka).",
+                    "Built NLP pipeline prototypes and shared libraries for federal document intelligence and compliance monitoring (Python, Spark, Azure).",
                 ],
             },
             {
@@ -152,7 +167,8 @@ INVENTORY: dict[str, Any] = {
                 "dates": "Apr 2017 – Dec 2020",
                 "location": "Augusta, GA",
                 "highlights": [
-                    "Replaced manual report processing with Python and SQL and built recurring reports on public-health data in HIPAA-compliant systems.",
+                    "Cut reporting cycle time **30%** by replacing manual processing with Python and SQL on public health data.",
+                    "Built data visualizations and recurring reports used in operational decisions, in HIPAA-compliant systems.",
                 ],
             },
         ],
@@ -172,8 +188,8 @@ INVENTORY: dict[str, Any] = {
                 "period": "",
                 "one_liner": (
                     "Library and CLI that flags target, temporal, and post-outcome leakage. "
-                    "The public code runs on synthetic data. It followed the higher-education "
-                    "churn engagement where an inherited model used a post-outcome column."
+                    "The public code runs on synthetic data. It followed the **Collegis Education** "
+                    "churn engagement, where an inherited model used a post-outcome column."
                 ),
             },
             {
@@ -199,7 +215,7 @@ INVENTORY: dict[str, Any] = {
             {
                 "institution": "University of Georgia",
                 "degree": "Bachelor of Science",
-                "dates": "2015",
+                "dates": "Aug 2011 – May 2015",
                 "detail": "Athens, GA — GPA **3.8**",
             },
             {
