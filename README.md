@@ -1,6 +1,6 @@
 # Drake Talley: Google ADK Agent Apps
 
-Senior data scientist and AI/ML engineer. I build production ML and LLM systems for Fortune 500 banks and telecom carriers through Infosys (Morgan Stanley, U.S. Bank, Wells Fargo, Verizon, Lumen), and client applications through PrismBase AI.
+Senior data scientist and AI/ML engineer. Through Infosys I delivered production ML and LLM systems for Morgan Stanley, U.S. Bank, Verizon, and Lumen, and did quality-control review of Wells Fargo Digital Analytics. I also build client applications through PrismBase AI.
 
 This repository is the public side of my Google ADK work: multi-agent apps with tools, tool-grounded answers and golden-session evals that you can run in a browser. Client code is under NDA and is not here.
 
@@ -11,11 +11,12 @@ This repository is the public side of my Google ADK work: multi-agent apps with 
 ## Highlights
 
 - **Fortune 500 client work (via Infosys):** RAG document search for **Morgan Stanley** (LangChain, GPT, BigQuery); fraud models on **U.S. Bank**'s live payment scoring path; quality-control review of **Wells Fargo** Digital Analytics; an 8-person offshore data science team at **Verizon**.
-- **Federal and cloud:** **+30%** fraud-detection accuracy on **20 TB+** of federal data (CyberData Technologies); production ML on **Google Cloud** with Vertex AI Pipelines, BigQuery and Cloud Functions.
+- **Federal:** **+30%** fraud-detection accuracy on **20 TB+** of federal data (CyberData Technologies; Spark, SQL, Databricks).
+- **Google Cloud (SentriLock):** lead data scientist on **2.5 TB+** of production data; Vertex AI Pipelines, BigQuery, and Cloud Functions.
 - **Google ADK in client work (PrismBase AI):** a multimodal agent for an oil and gas operator that takes text, speech and photos and loads cleaned records into WellView. Engineering complete, deploying on Google Cloud. Client code is under NDA and is not in this repository.
 - **Agentic AI (today):** Public [**fraud-agent-orchestrator**](https://github.com/cdtalley/fraud-agent-orchestrator), **Intake → Risk → Policy** multi-agent flow, **FastAPI**, **OPA**, tamper-evident audit trail, **PII minimization**, optional **Ollama** for air-gapped. **This repo** proves the same architectural discipline on **Google ADK** (Gemini, `sub_agents`, tool-grounded answers).
 
-**Education:** **University of Georgia**, B.S., GPA **3.8** · **Thinkful** Data Science intensive  
+**Education:** **University of Georgia**, Bachelor of Science, GPA **3.8** · **Chegg Skills (formerly Thinkful)** Data Science Bootcamp  
 
 **Location:** Atlanta, GA, **remote-friendly**
 
